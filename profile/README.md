@@ -31,14 +31,23 @@ Most Bazel RBE stacks force a trade-off between heavyweight clusters with extern
 
 ---
 
-### Components at a Glance
+### Architecture at a Glance
 
-| Component | Role |
-| :--- | :--- |
-| **`ferris-server`** | REAPI v2 (`CAS`, `AC`, `ByteStream`, `Execution`), Remote Asset proxy, BES + Web UI, MCP endpoint, and warm-job planner. State on disk + S3, zero database. |
-| **`ferris-worker`** | Outbound-connecting action executor sandboxed with `bubblewrap`. Multi-platform (`linux/amd64`, `linux/arm64`). |
-| **`ferris-runner`** | CRIU warm-job lifecycle (`prepare`, `job-warm`, `produce`, `prefetch`) for ephemeral CI runners. |
-| **`ferris-cli`** | Laptop OIDC sign-in, Bazel credential helper, and local MCP bridge (`linux/amd64`, `linux/arm64`, `darwin/arm64`). |
+| Component | Where it runs | What it does |
+| :--- | :--- | :--- |
+| **Server** | Cluster (2 replicas, disk + S3) | REAPI v2 cache & execution, Remote Asset proxy, BES Web UI, MCP server, and warm-job planner. No database. |
+| **Worker** | Autoscaling nodes (`amd64`/`arm64`) | Connects outbound to the server and runs Bazel actions in `bubblewrap` sandboxes. |
+| **Runner** | Ephemeral CI pods | Checkpoints analyzed Bazel servers with CRIU and restores them warm on every CI job. |
+| **CLI** | Developer laptops (`macOS`/`Linux`) | OIDC login, Bazel credential helper, and local MCP bridge for AI coding agents. |
+
+<sub>Binaries: <code>ferris-server</code>, <code>ferris-worker</code>, <code>ferris-runner</code>, <code>ferris-cli</code></sub>
+
+```mermaid
+flowchart LR
+    Dev["Laptop (CLI) / CI (Runner + CRIU)"] -->|REAPI v2 + BES| Server["Server (Rust, Disk + S3, No DB)"]
+    Server <-->|Outbound + Bubblewrap| Workers["Autoscaling Workers"]
+    Server --> UI["Web UI + GitHub Statuses + MCP"]
+```
 
 ---
 
