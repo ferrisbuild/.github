@@ -21,7 +21,9 @@
 
 ### Why FerrisBuild?
 
-Most Bazel RBE stacks force a trade-off between heavyweight clusters with external databases and opaque proprietary SaaS. **FerrisBuild** gives you the full Bazel remote build stack in a single open-source Rust codebase:
+As Bazel moves its own core to Rust ([Project Skymetal](https://github.com/bazelbuild/bazel/issues/32824)), **FerrisBuild** brings the same zero-GC, single-binary Rust architecture to Remote Execution, Cache, BES, and CRIU-warm CI.
+
+Most Bazel RBE stacks force a trade-off between heavyweight clusters with external databases and opaque proprietary SaaS. FerrisBuild gives you the full remote build stack in one open-source Rust codebase:
 
 - **Warm CI jobs with CRIU (`ferris-runner`):** Stop paying Bazel cold-analysis tax on every ephemeral CI pod. A producer keeps an analyzed Bazel server per CI job, checkpoints it with CRIU, and every job pod restores a warm server in seconds instead of analyzing from scratch.
 - **Zero database, pure Rust (`ferris-server`):** Run two replicas backed by local disk and S3, with no PostgreSQL, Redis, or external coordinator to babysit. One server handles **REAPI v2** (CAS, Action Cache, ByteStream, Execution, Capabilities), **Remote Asset** pull-through download caching, **Build Event Service (BES)**, the **Web UI**, and warm-job planning.
