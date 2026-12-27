@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ferrisbuild/ferrisbuild/releases"><img src="https://img.shields.io/github/v/release/ferrisbuild/ferrisbuild?color=F54A00&label=release" alt="Latest release" /></a>
-  <a href="https://github.com/ferrisbuild/ferrisbuild/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ferrisbuild/ferrisbuild?color=F54A00" alt="MIT License" /></a>
+  <a href="https://github.com/ferrisbuild/ferrisbuild/releases"><img src="https://img.shields.io/badge/release-v4.5.1-F54A00" alt="Latest release v4.5.1" /></a>
+  <a href="https://github.com/ferrisbuild/ferrisbuild/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-F54A00" alt="MIT License" /></a>
   <a href="https://github.com/orgs/ferrisbuild/packages"><img src="https://img.shields.io/badge/GHCR-linux%2Famd64%20%7C%20arm64-F54A00" alt="Multi-arch GHCR images" /></a>
   <a href="https://github.com/apps/ferrisbuild"><img src="https://img.shields.io/badge/GitHub%20App-FerrisBuild-18181B?logo=github" alt="FerrisBuild GitHub App" /></a>
   <a href="https://app.ferris.build"><img src="https://img.shields.io/badge/UI-app.ferris.build-F54A00" alt="FerrisBuild UI" /></a>
@@ -66,6 +66,7 @@ FerrisBuild is an MIT-licensed Rust implementation of Bazel's Remote Execution A
 - **No external database (`ferris-server`):** Run two replicas backed by local disk and S3, with no external database or coordinator to operate. One server handles **REAPI v2** (CAS, Action Cache, ByteStream, Execution, Capabilities), **Remote Asset** pull-through download caching, **Build Event Service (BES)**, the **Web UI**, and warm-job planning.
 - **Autoscaling sandboxed workers (`ferris-worker`):** Workers dial outbound to the server and run actions inside `bubblewrap` sandboxes. Scale worker pools up or down dynamically with zero static registration.
 - **GitHub Actions & AI-ready observability:** Inspect invocations, timelines, logs, and cache misses in the Web UI, get one-click PR commit status links via the [FerrisBuild GitHub App](https://github.com/apps/ferrisbuild), and let coding agents query build results directly through the built-in **MCP server**.
+- **Twelve-Factor App architecture:** Environment-first configuration (`CLI flag > env var > default`), disposable spot-safe processes with fast startup and graceful shutdown (`/healthz`, `/readyz`, Kubernetes `Lease` failover), structured logs and `/metrics`, and dev/prod parity between the local `ferris` binary and cluster deployments.
 - **Built strictly for Bazel:** Every protocol detail, credential helper (`ferris-cli` + OIDC), and conformance suite is designed and tested end-to-end against Bazel.
 
 ---
@@ -102,9 +103,9 @@ flowchart LR
 Practical Bazel courses with runnable exercises in English and Spanish:
 
 | Course | English | Español |
-| :--- | :--- | :--- |
-| **Bazel Internals** *(Skyframe, Starlark, rules, providers, toolchains)* | [Bazel Uncovered](https://www.youtube.com/playlist?list=PLXjGLKvER6Ek) · [`rules_doc_en`](https://github.com/ferrisbuild/rules_doc_en) | [Bazel al descubierto](https://www.youtube.com/playlist?list=PLbEXALGhc34s) · [`rules_doc_es`](https://github.com/ferrisbuild/rules_doc_es) |
-| **Bazel with Go** *(Migrating from `go build`, Gazelle, remote cache)* | [Bazel with Go](https://www.youtube.com/playlist?list=PLCVm7BP23FcQ) · [`bazel_go_en`](https://github.com/ferrisbuild/bazel_go_en) | [Bazel con Go](https://www.youtube.com/playlist?list=PLGi70xtpTgIU) · [`bazel_go_es`](https://github.com/ferrisbuild/bazel_go_es) |
-| **Bazel with Java** *(Migrating from Maven, JUnit 5, remote cache)* | [Bazel with Java](https://www.youtube.com/playlist?list=PLWaQCI230a6Y) · [`bazel_java_en`](https://github.com/ferrisbuild/bazel_java_en) | [Bazel con Java](https://www.youtube.com/playlist?list=PLPECwoUWRAwo) · [`bazel_java_es`](https://github.com/ferrisbuild/bazel_java_es) |
+| :--- | :---: | :---: |
+| **Bazel Internals**<br/><sub>Skyframe, Starlark, rules, providers, toolchains</sub> | <a href="https://www.youtube.com/playlist?list=PLXjGLKvER6Ek"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/courses/course_core_en.gif" alt="Bazel Uncovered (EN)" width="240" /></a><br/>[Watch Course](https://www.youtube.com/playlist?list=PLXjGLKvER6Ek) · [`rules_doc_en`](https://github.com/ferrisbuild/rules_doc_en) | <a href="https://www.youtube.com/playlist?list=PLbEXALGhc34s"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/courses/course_core_es.gif" alt="Bazel al descubierto (ES)" width="240" /></a><br/>[Ver Curso](https://www.youtube.com/playlist?list=PLbEXALGhc34s) · [`rules_doc_es`](https://github.com/ferrisbuild/rules_doc_es) |
+| **Bazel with Go**<br/><sub>Migrating from `go build`, Gazelle, remote cache</sub> | <a href="https://www.youtube.com/playlist?list=PLCVm7BP23FcQ"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/courses/course_go_en.gif" alt="Bazel with Go (EN)" width="240" /></a><br/>[Watch Course](https://www.youtube.com/playlist?list=PLCVm7BP23FcQ) · [`bazel_go_en`](https://github.com/ferrisbuild/bazel_go_en) | <a href="https://www.youtube.com/playlist?list=PLGi70xtpTgIU"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/courses/course_go_es.gif" alt="Bazel con Go (ES)" width="240" /></a><br/>[Ver Curso](https://www.youtube.com/playlist?list=PLGi70xtpTgIU) · [`bazel_go_es`](https://github.com/ferrisbuild/bazel_go_es) |
+| **Bazel with Java**<br/><sub>Migrating from Maven, JUnit 5, remote cache</sub> | <a href="https://www.youtube.com/playlist?list=PLWaQCI230a6Y"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/courses/course_java_en.gif" alt="Bazel with Java (EN)" width="240" /></a><br/>[Watch Playlist](https://www.youtube.com/playlist?list=PLWaQCI230a6Y) · [`bazel_java_en`](https://github.com/ferrisbuild/bazel_java_en) | <a href="https://www.youtube.com/playlist?list=PLPECwoUWRAwo"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/courses/course_java_es.gif" alt="Bazel con Java (ES)" width="240" /></a><br/>[Ver Lista](https://www.youtube.com/playlist?list=PLPECwoUWRAwo) · [`bazel_java_es`](https://github.com/ferrisbuild/bazel_java_es) |
 
 Questions, feedback, or first-run friction? Open a thread in [GitHub Discussions](https://github.com/ferrisbuild/ferrisbuild/discussions).
