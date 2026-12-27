@@ -58,14 +58,12 @@ Full setup options (`remote-execution`, `remote-downloader`, `graph`, and CRIU w
 
 ---
 
-### Why FerrisBuild?
+### Design Principles
 
-As Bazel moves its own core to Rust ([Project Skymetal](https://github.com/bazelbuild/bazel/issues/32824)), **FerrisBuild** brings the same zero-GC, single-binary Rust architecture to Remote Execution, Cache, BES, and CRIU-warm CI.
+FerrisBuild is an MIT-licensed Rust implementation of Bazel's Remote Execution API v2, Remote Asset, Build Event Service, and CRIU-warm CI runners, designed to be easy to try locally and straightforward to self-host:
 
-Most Bazel RBE stacks force a trade-off between heavyweight clusters with external databases and opaque proprietary SaaS. FerrisBuild gives you the full remote build stack in one open-source Rust codebase:
-
-- **Warm CI jobs with CRIU (`ferris-runner`):** Stop paying Bazel cold-analysis tax on every ephemeral CI pod. A producer keeps an analyzed Bazel server per CI job, checkpoints it with CRIU, and every job pod restores a warm server in seconds instead of analyzing from scratch.
-- **Zero database, pure Rust (`ferris-server`):** Run two replicas backed by local disk and S3, with no PostgreSQL, Redis, or external coordinator to babysit. One server handles **REAPI v2** (CAS, Action Cache, ByteStream, Execution, Capabilities), **Remote Asset** pull-through download caching, **Build Event Service (BES)**, the **Web UI**, and warm-job planning.
+- **Warm CI jobs with CRIU (`ferris-runner`):** Avoid repeating cold Bazel analysis on every ephemeral CI pod. A producer keeps an analyzed Bazel server per CI job, checkpoints it with CRIU, and each job pod restores a warm server in seconds.
+- **No external database (`ferris-server`):** Run two replicas backed by local disk and S3, with no external database or coordinator to operate. One server handles **REAPI v2** (CAS, Action Cache, ByteStream, Execution, Capabilities), **Remote Asset** pull-through download caching, **Build Event Service (BES)**, the **Web UI**, and warm-job planning.
 - **Autoscaling sandboxed workers (`ferris-worker`):** Workers dial outbound to the server and run actions inside `bubblewrap` sandboxes. Scale worker pools up or down dynamically with zero static registration.
 - **GitHub Actions & AI-ready observability:** Inspect invocations, timelines, logs, and cache misses in the Web UI, get one-click PR commit status links via the [FerrisBuild GitHub App](https://github.com/apps/ferrisbuild), and let coding agents query build results directly through the built-in **MCP server**.
 - **Built strictly for Bazel:** Every protocol detail, credential helper (`ferris-cli` + OIDC), and conformance suite is designed and tested end-to-end against Bazel.
@@ -101,7 +99,7 @@ flowchart LR
 
 ### Free Bazel Courses ([YouTube `@ferrisbuild`](https://www.youtube.com/@ferrisbuild))
 
-Practical, zero-fluff Bazel courses with runnable exercises in English and Spanish:
+Practical Bazel courses with runnable exercises in English and Spanish:
 
 | Course | English | Español |
 | :--- | :--- | :--- |
