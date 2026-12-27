@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ferrisbuild/ferrisbuild/releases"><img src="https://img.shields.io/badge/release-v4.5.1-F54A00" alt="Latest release v4.5.1" /></a>
-  <a href="https://github.com/ferrisbuild/ferrisbuild/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-F54A00" alt="MIT License" /></a>
-  <a href="https://github.com/orgs/ferrisbuild/packages"><img src="https://img.shields.io/badge/GHCR-linux%2Famd64%20%7C%20arm64-F54A00" alt="Multi-arch GHCR images" /></a>
-  <a href="https://github.com/apps/ferrisbuild"><img src="https://img.shields.io/badge/GitHub%20App-FerrisBuild-18181B?logo=github" alt="FerrisBuild GitHub App" /></a>
-  <a href="https://app.ferris.build"><img src="https://img.shields.io/badge/UI-app.ferris.build-F54A00" alt="FerrisBuild UI" /></a>
-  <a href="https://www.youtube.com/@ferrisbuild"><img src="https://img.shields.io/badge/YouTube-Bazel%20Courses-FF0000?logo=youtube&logoColor=white" alt="FerrisBuild YouTube Courses" /></a>
+  <a href="https://github.com/ferrisbuild/ferrisbuild/releases"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/badges/release.svg" alt="Latest release v4.5.1" /></a>
+  <a href="https://github.com/ferrisbuild/ferrisbuild/blob/main/LICENSE"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/badges/license.svg" alt="MIT License" /></a>
+  <a href="https://github.com/orgs/ferrisbuild/packages"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/badges/ghcr.svg" alt="Multi-arch GHCR images" /></a>
+  <a href="https://github.com/apps/ferrisbuild"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/badges/github-app.svg" alt="FerrisBuild GitHub App" /></a>
+  <a href="https://app.ferris.build"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/badges/ui.svg" alt="FerrisBuild UI" /></a>
+  <a href="https://www.youtube.com/@ferrisbuild"><img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/badges/youtube.svg" alt="FerrisBuild YouTube Courses" /></a>
 </p>
 
 ---
