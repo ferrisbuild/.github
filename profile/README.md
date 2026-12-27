@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/ferrisbuild-logo.svg" alt="FerrisBuild logo" width="96" height="96" />
+  <img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/assets/ferrisbuild-hero.gif" alt="FerrisBuild animated 3D logo" width="220" height="220" />
 </p>
 
 <h1 align="center">FerrisBuild</h1>
