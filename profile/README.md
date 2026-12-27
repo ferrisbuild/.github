@@ -94,8 +94,8 @@ flowchart LR
 
 | Repository | Description |
 | :--- | :--- |
-| [**ferrisbuild/ferrisbuild**](https://github.com/ferrisbuild/ferrisbuild) | Core Rust RBE server, worker, CRIU warm-job runner, local `ferris` binary, BES Web UI, MCP server, GitHub Actions, and Helm chart (**MIT**) |
-| [**ferrisbuild/homebrew-tap**](https://github.com/ferrisbuild/homebrew-tap) | Official Homebrew formula for `ferris` (`macOS arm64`, `Linux arm64/amd64`) |
+| [**ferrisbuild**](https://github.com/ferrisbuild/ferrisbuild) | Core Rust RBE server, worker, CRIU warm-job runner, local `ferris` binary, BES Web UI, MCP server, GitHub Actions, and Helm chart (**MIT**) |
+| [**homebrew-tap**](https://github.com/ferrisbuild/homebrew-tap) | Official Homebrew formula for `ferris` (`macOS arm64`, `Linux arm64/amd64`) |
 | [**Container Images (GHCR)**](https://github.com/orgs/ferrisbuild/packages) | Public multi-arch `ferris-server`, `ferris-worker`, and `ferris-runner-client` images (`linux/amd64`, `linux/arm64`) |
 
 ### Free Bazel Courses ([YouTube `@ferrisbuild`](https://www.youtube.com/@ferrisbuild))
